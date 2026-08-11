@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVShqip - Premium IPTV</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #07090d;
+      color: white;
+    }
+
+    header {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      background: rgba(7, 9, 13, 0.95);
+      border-bottom: 1px solid #1c2029;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #e50914;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #b8bec9;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .login-btn {
+      background: #e50914;
+      color: white;
+      padding: 11px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      padding: 70px 7%;
+      background:
+        radial-gradient(circle at 80% 40%, rgba(229,9,20,0.20), transparent 35%),
+        radial-gradient(circle at 20% 30%, rgba(60,80,255,0.12), transparent 30%);
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid #292f3b;
+      border-radius: 30px;
+      color: #ff5660;
+      font-size: 13px;
+      margin-bottom: 22px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 7vw, 82px);
+      line-height: 0.98;
+      margin-bottom: 25px;
+      letter-spacing: -4px;
+    }
+
+    .hero h1 span {
+      color: #e50914;
+    }
+
+    .hero p {
+      color: #9da5b2;
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      background: #e50914;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .secondary-btn {
+      border: 1px solid #303640;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 9px;
+      text-decoration: none;
+      background: rgba(255,255,255,0.03);
+    }
+
+    section {
+      padding: 80px 7%;
+    }
+
+    .section-title {
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #7f8794;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .category {
+      padding: 25px;
+      border: 1px solid #20252e;
+      background: #0c0f14;
+      border-radius: 14px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .category:hover {
+      transform: translateY(-5px);
+      border-color: #e50914;
+    }
+
+    .category-icon {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .category h3 {
+      margin-bottom: 7px;
+    }
+
+    .category p {
+      color: #737b88;
+      font-size: 13px;
+    }
+
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .channel {
+      background: #0c0f14;
+      border: 1px solid #20252e;
+      border-radius: 14px;
+      padding: 20px;
+      transition: 0.3s;
+    }
+
+    .channel:hover {
+      transform: translateY(-5px);
+      border-color: #333a47;
+    }
+
+    .channel-logo {
+      height: 100px;
+      border-radius: 10px;
+      background: #141820;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .channel p {
+      color: #777f8c;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .price-card {
+      background: #0c0f14;
+      border: 1px solid #222832;
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .price-card.featured {
+      border-color: #e50914;
+      box-shadow: 0 0 35px rgba(229,9,20,0.12);
+    }
+
+    .price-card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 38px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .price span {
+      font-size: 14px;
+      color: #737b88;
+      font-weight: normal;
+    }
+
+    .price-card ul {
+      list-style: none;
+      color: #9ca4b0;
+      line-height: 2.2;
+      margin-bottom: 25px;
+    }
+
+    .price-card a {
+      display: block;
+      text-align: center;
+      padding: 13px;
+      border-radius: 8px;
+      background: #e50914;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      background: #0c0f14;
+      border: 1px solid #20252e;
+      border-radius: 14px;
+      padding: 25px;
+    }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .feature p {
+      color: #7f8794;
+      margin-top: 8px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid #20252e;
+      padding: 35px 7%;
+      color: #666e7b;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        padding: 0 5%;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 60px 5%;
+      }
+
+      section {
+        padding: 60px 5%;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">TV<span>Shqip</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#channels">Kanale</a>
+    <a href="#categories">Kategoritë</a>
+    <a href="#packages">Paketat</a>
+  </nav>
+
+  <a href="#login" class="login-btn">Hyr</a>
+</header>
+
+
+<section class="hero" id="home">
+  <div class="hero-content">
+
+    <div class="badge">🔥 TVShqip Premium IPTV</div>
+
+    <h1>
+      Televizioni yt,<br>
+      <span>kudo.</span>
+    </h1>
+
+    <p>
+      Shijo kanalet televizive shqiptare, sportin, filmat
+      dhe entertainment-in në një platformë moderne.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#channels" class="primary-btn">▶ Shiko kanalet</a>
+      <a href="#packages" class="secondary-btn">Shiko paketat</a>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="categories">
+
+  <div class="section-title">
+    <h2>Kategoritë</h2>
+    <p>Gjej përmbajtjen që dëshiron.</p>
+  </div>
+
+  <div class="categories">
+
+    <div class="category">
+      <div class="category-icon">🇦🇱</div>
+      <h3>Shqipëri</h3>
+      <p>Kanale shqiptare</p>
+    </div>
+
+    <div class="category">
+      <div class="category-icon">🇽🇰</div>
+      <h3>Kosovë</h3>
+      <p>Kanale kosovare</p>
+    </div>
+
+    <div class="category">
+      <div class="category-icon">⚽</div>
+      <h3>Sport</h3>
+      <p>Sport dhe ndeshje</p>
+    </div>
+
+    <div class="category">
+      <div class="category-icon">🎬</div>
+      <h3>Filma</h3>
+      <p>Filma dhe seriale</p>
+    </div>
+
+    <div class="category">
+      <div class="category-icon">📺</div>
+      <h3>Entertainment</h3>
+      <p>Show dhe programe</p>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="channels">
+
+  <div class="section-title">
+    <h2>Kanale të njohura</h2>
+    <p>Kanale të disponueshme në platformë.</p>
+  </div>
+
+  <div class="channels">
+
+    <div class="channel">
+      <div class="channel-logo">KLAN</div>
+      <h3>TV Klan</h3>
+      <p>Shqipëri</p>
+    </div>
+
+    <div class="channel">
+      <div class="channel-logo">TOP</div>
+      <h3>Top Channel</h3>
+      <p>Shqipëri</p>
+    </div>
+
+    <div class="channel">
+      <div class="channel-logo">RTK</div>
+      <h3>RTK</h3>
+      <p>Kosovë</p>
+    </div>
+
+    <div class="channel">
+      <div class="channel-logo">KTV</div>
+      <h3>KTV</h3>
+      <p>Kosovë</p>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="packages">
+
+  <div class="section-title">
+    <h2>Paketat</h2>
+    <p>Zgjidh paketën që të përshtatet.</p>
+  </div>
+
+  <div class="pricing">
+
+    <div class="price-card">
+      <h3>Basic</h3>
+
+      <div class="price">
+        €5 <span>/ muaj</span>
+      </div>
+
+      <ul>
+        <li>✓ Kanale shqiptare</li>
+        <li>✓ HD Quality</li>
+        <li>✓ 1 pajisje</li>
+      </ul>
+
+      <a href="#contact">Zgjidh paketën</a>
+    </div>
+
+
+    <div class="price-card featured">
+      <h3>Premium</h3>
+
+      <div class="price">
+        €10 <span>/ muaj</span>
+      </div>
+
+      <ul>
+        <li>✓ Të gjitha kanalet</li>
+        <li>✓ HD / Full HD</li>
+        <li>✓ 2 pajisje</li>
+      </ul>
+
+      <a href="#contact">Zgjidh paketën</a>
+    </div>
+
+
+    <div class="price-card">
+      <h3>VIP</h3>
+
+      <div class="price">
+        €15 <span>/ muaj</span>
+      </div>
+
+      <ul>
+        <li>✓ Të gjitha kanalet</li>
+        <li>✓ HD / Full HD / 4K</li>
+        <li>✓ 3 pajisje</li>
+      </ul>
+
+      <a href="#contact">Zgjidh paketën</a>
+    </div>
+
+  </div>
+</section>
+
+
+<section>
+
+  <div class="section-title">
+    <h2>Pse TVShqip?</h2>
+    <p>Një eksperiencë e thjeshtë dhe moderne.</p>
+  </div>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>Shpejtësi</h3>
+      <p>Platformë e optimizuar për një eksperiencë të shpejtë.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <h3>Çdo pajisje</h3>
+      <p>Përdore në telefon, tablet, kompjuter dhe Smart TV.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <h3>E sigurt</h3>
+      <p>Menaxhim i thjeshtë dhe i sigurt i llogarisë.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🎯</div>
+      <h3>E thjeshtë</h3>
+      <p>Gjej kanalet e tua shpejt dhe pa komplikime.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer>
+  © 2026 TVShqip. All rights reserved.
+</footer>
+
+</body>
+</html>
